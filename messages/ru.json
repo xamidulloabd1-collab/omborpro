@@ -1,0 +1,49 @@
+{
+  "common": {
+    "appName": "OmborPro",
+    "tagline": "Каждый товар. Каждое движение. Полный контроль.",
+    "save": "Сохранить",
+    "cancel": "Отмена",
+    "delete": "Удалить",
+    "edit": "Редактировать",
+    "create": "Создать",
+    "search": "Поиск",
+    "filter": "Фильтр",
+    "export": "Экспорт",
+    "import": "Импорт",
+    "loading": "Загрузка...",
+    "noData": "Данные не найдены",
+    "confirm": "Подтвердить",
+    "close": "Закрыть",
+    "back": "Назад",
+    "next": "Далее",
+    "finish": "Завершить"
+  },
+  "nav": {
+    "dashboard": "Главная",
+    "products": "Товары",
+    "categories": "Категории",
+    "brands": "Бренды",
+    "warehouses": "Склады",
+    "stock": "Остатки",
+    "stockIn": "Приход",
+    "stockOut": "Расход",
+    "transfers": "Перемещения",
+    "suppliers": "Поставщики",
+    "purchaseOrders": "Заказы поставщикам",
+    "inventoryCounts": "Инвентаризация",
+    "batches": "Партии",
+    "expiration": "Срок годности",
+    "barcodeStudio": "Barcode Studio",
+    "valuation": "Себестоимость",
+    "analytics": "Аналитика",
+    "reports": "Отчёты",
+    "settings": "Настройки"
+  },
+  "landing": {
+    "heroTitle": "Управляйте складом умно.",
+    "heroDescription": "Контролируйте товары, приход и расход, остатки, закупки и себестоимость в единой современной платформе.",
+    "primaryCta": "Начать бесплатно",
+    "secondaryCta": "Посмотреть демо"
+  }
+}

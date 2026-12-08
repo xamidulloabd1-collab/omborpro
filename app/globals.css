@@ -1,26 +1,221 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@theme {
+  --color-brand-indigo: #4F46E5;
+  --color-brand-blue: #2563EB;
+  --color-brand-violet: #7C3AED;
+  --color-brand-cyan: #06B6D4;
+  --color-success: #10B981;
+  --color-warning: #F59E0B;
+  --color-danger: #EF4444;
+
+  --color-background: #F8FAFC;
+  --color-foreground: #0F172A;
+  --color-card: rgba(255, 255, 255, 0.55);
+  --color-border: rgba(226, 232, 240, 0.5);
+  --color-muted: #F1F5F9;
+  --color-muted-foreground: #64748B;
+  --color-primary: #4F46E5;
+  --color-primary-foreground: #FFFFFF;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+.dark {
+  --color-background: #090E1A;
+  --color-foreground: #F1F5F9;
+  --color-card: rgba(17, 24, 39, 0.55);
+  --color-border: rgba(31, 41, 55, 0.5);
+  --color-muted: #1E293B;
+  --color-muted-foreground: #94A3B8;
+  --color-primary: #6366F1;
+  --color-primary-foreground: #FFFFFF;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  * { border-color: var(--color-border); }
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: Inter, system-ui, -apple-system, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    /* Dinamik gradient fon — Liquid Glass ostida yorug'lik o'ynashi uchun */
+    background-image:
+      radial-gradient(circle at 15% 20%, rgba(79, 70, 229, 0.12) 0%, transparent 45%),
+      radial-gradient(circle at 85% 80%, rgba(124, 58, 237, 0.10) 0%, transparent 45%),
+      radial-gradient(circle at 50% 50%, rgba(6, 182, 212, 0.06) 0%, transparent 60%);
+    background-attachment: fixed;
+  }
+  .dark body {
+    background-image:
+      radial-gradient(circle at 15% 20%, rgba(99, 102, 241, 0.18) 0%, transparent 45%),
+      radial-gradient(circle at 85% 80%, rgba(139, 92, 246, 0.15) 0%, transparent 45%),
+      radial-gradient(circle at 50% 50%, rgba(6, 182, 212, 0.08) 0%, transparent 60%);
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@layer utilities {
+  /* ============================================
+     LIQUID GLASS — ASOSIY SIRT (dinamik yorug'lik bilan)
+     ============================================ */
+  .glass {
+    background: var(--color-card);
+    backdrop-filter: blur(20px) saturate(180%);
+    -webkit-backdrop-filter: blur(20px) saturate(180%);
+    border: none;
+    position: relative;
+    isolation: isolate;
+    box-shadow:
+      0 8px 32px rgba(0, 0, 0, 0.08),
+      inset 0 1px 0 rgba(255, 255, 255, 0.4),
+      inset 0 -1px 0 rgba(0, 0, 0, 0.04);
+  }
+
+  /* Gradient chegara (Apple "specular highlight") */
+  .glass::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 1.5px;
+    background: linear-gradient(
+      145deg,
+      rgba(255, 255, 255, 0.65) 0%,
+      rgba(255, 255, 255, 0.15) 25%,
+      rgba(255, 255, 255, 0.02) 50%,
+      rgba(255, 255, 255, 0.15) 75%,
+      rgba(255, 255, 255, 0.5) 100%
+    );
+    -webkit-mask:
+      linear-gradient(#fff 0 0) content-box,
+      linear-gradient(#fff 0 0);
+    mask:
+      linear-gradient(#fff 0 0) content-box,
+      linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  .dark .glass::before {
+    background: linear-gradient(
+      145deg,
+      rgba(255, 255, 255, 0.25) 0%,
+      rgba(255, 255, 255, 0.05) 25%,
+      rgba(255, 255, 255, 0) 50%,
+      rgba(255, 255, 255, 0.05) 75%,
+      rgba(255, 255, 255, 0.2) 100%
+    );
+  }
+
+  /* ============================================
+     LIQUID GLASS — PREMIUM SIRT (SVG sinish bilan)
+     Faqat hero, katta kartalar uchun
+     ============================================ */
+  .glass-premium {
+    background: rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(24px) saturate(200%);
+    -webkit-backdrop-filter: blur(24px) saturate(200%);
+    border: none;
+    position: relative;
+    isolation: isolate;
+    filter: url(#liquid-lens);
+    box-shadow:
+      0 20px 60px rgba(0, 0, 0, 0.12),
+      inset 0 1px 0 rgba(255, 255, 255, 0.5),
+      inset 0 -1px 0 rgba(0, 0, 0, 0.05);
+  }
+
+  .dark .glass-premium {
+    background: rgba(17, 24, 39, 0.12);
+    box-shadow:
+      0 20px 60px rgba(0, 0, 0, 0.5),
+      inset 0 1px 0 rgba(255, 255, 255, 0.15),
+      inset 0 -1px 0 rgba(0, 0, 0, 0.2);
+  }
+
+  /* ============================================
+     HOVER: yumshoq ko'tarilish + yorug'lik
+     ============================================ */
+  .hover-lift {
+    transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1),
+                box-shadow 0.4s ease;
+    will-change: transform;
+  }
+  .hover-lift:hover {
+    transform: translateY(-6px) scale(1.005);
+    box-shadow:
+      0 24px 60px rgba(0, 0, 0, 0.15),
+      inset 0 1px 0 rgba(255, 255, 255, 0.5);
+  }
+  .dark .hover-lift:hover {
+    box-shadow:
+      0 24px 60px rgba(0, 0, 0, 0.6),
+      inset 0 1px 0 rgba(255, 255, 255, 0.15);
+  }
+
+  /* ============================================
+     ANIMATSIYALAR
+     ============================================ */
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .animate-fade-in { animation: fadeIn 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-18px); }
+  }
+  .animate-float { animation: float 7s ease-in-out infinite; }
+
+  @keyframes blob {
+    0%, 100% { transform: translate(0, 0) scale(1); }
+    33% { transform: translate(40px, -60px) scale(1.15); }
+    66% { transform: translate(-30px, 30px) scale(0.9); }
+  }
+  .animate-blob { animation: blob 18s ease-in-out infinite; }
+
+  /* Liquid Glass shimmer — yorug'lik oqimi */
+  @keyframes shimmer {
+    0% { transform: translateX(-100%) skewX(-15deg); }
+    100% { transform: translateX(200%) skewX(-15deg); }
+  }
+  .animate-shimmer { animation: shimmer 3s ease-in-out infinite; }
+
+  /* Pulse indicator */
+  @keyframes pulse-ring {
+    0% { transform: scale(1); opacity: 1; }
+    100% { transform: scale(2); opacity: 0; }
+  }
+  .animate-pulse-ring::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    background: currentColor;
+    animation: pulse-ring 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+    opacity: 0.4;
+  }
+
+  /* Button base interaction */
+  button, a { transition: all 0.2s ease; }
+
+  /* Kamaytirilgan animatsiya uchun */
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+    .glass-premium { filter: none !important; }
+  }
+
+  /* Mobil uchun og'ir filtrlarni o'chirish */
+  @media (max-width: 768px) {
+    .glass-premium { filter: none !important; }
+    .glass, .glass-premium {
+      backdrop-filter: blur(16px) saturate(160%);
+      -webkit-backdrop-filter: blur(16px) saturate(160%);
+    }
+  }
 }

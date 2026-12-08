@@ -1,0 +1,49 @@
+{
+  "common": {
+    "appName": "OmborPro",
+    "tagline": "Har bir mahsulot. Har bir harakat. To'liq nazorat.",
+    "save": "Saqlash",
+    "cancel": "Bekor qilish",
+    "delete": "O'chirish",
+    "edit": "Tahrirlash",
+    "create": "Yaratish",
+    "search": "Qidirish",
+    "filter": "Filtrlash",
+    "export": "Eksport",
+    "import": "Import",
+    "loading": "Yuklanmoqda...",
+    "noData": "Ma'lumot topilmadi",
+    "confirm": "Tasdiqlash",
+    "close": "Yopish",
+    "back": "Orqaga",
+    "next": "Keyingi",
+    "finish": "Yakunlash"
+  },
+  "nav": {
+    "dashboard": "Bosh sahifa",
+    "products": "Mahsulotlar",
+    "categories": "Kategoriyalar",
+    "brands": "Brendlar",
+    "warehouses": "Omborlar",
+    "stock": "Qoldiqlar",
+    "stockIn": "Kirim",
+    "stockOut": "Chiqim",
+    "transfers": "Transfer",
+    "suppliers": "Yetkazib beruvchilar",
+    "purchaseOrders": "Xarid buyurtmalari",
+    "inventoryCounts": "Inventarizatsiya",
+    "batches": "Partiyalar",
+    "expiration": "Yaroqlilik muddati",
+    "barcodeStudio": "Barcode Studio",
+    "valuation": "Tannarx",
+    "analytics": "Statistika",
+    "reports": "Hisobotlar",
+    "settings": "Sozlamalar"
+  },
+  "landing": {
+    "heroTitle": "Omboringizni aqlli boshqaring.",
+    "heroDescription": "Mahsulotlar, kirim-chiqim, ombor qoldig'i, xaridlar va tannarxni yagona zamonaviy platformada nazorat qiling.",
+    "primaryCta": "Bepul boshlash",
+    "secondaryCta": "Demo ko'rish"
+  }
+}

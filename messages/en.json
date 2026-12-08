@@ -1,0 +1,49 @@
+{
+  "common": {
+    "appName": "OmborPro",
+    "tagline": "Every product. Every movement. Full control.",
+    "save": "Save",
+    "cancel": "Cancel",
+    "delete": "Delete",
+    "edit": "Edit",
+    "create": "Create",
+    "search": "Search",
+    "filter": "Filter",
+    "export": "Export",
+    "import": "Import",
+    "loading": "Loading...",
+    "noData": "No data found",
+    "confirm": "Confirm",
+    "close": "Close",
+    "back": "Back",
+    "next": "Next",
+    "finish": "Finish"
+  },
+  "nav": {
+    "dashboard": "Dashboard",
+    "products": "Products",
+    "categories": "Categories",
+    "brands": "Brands",
+    "warehouses": "Warehouses",
+    "stock": "Stock",
+    "stockIn": "Stock In",
+    "stockOut": "Stock Out",
+    "transfers": "Transfers",
+    "suppliers": "Suppliers",
+    "purchaseOrders": "Purchase Orders",
+    "inventoryCounts": "Inventory Counts",
+    "batches": "Batches",
+    "expiration": "Expiration",
+    "barcodeStudio": "Barcode Studio",
+    "valuation": "Valuation",
+    "analytics": "Analytics",
+    "reports": "Reports",
+    "settings": "Settings"
+  },
+  "landing": {
+    "heroTitle": "Manage your warehouse intelligently.",
+    "heroDescription": "Control products, stock in/out, remaining inventory, purchases and costs in one modern platform.",
+    "primaryCta": "Start for free",
+    "secondaryCta": "View demo"
+  }
+}
